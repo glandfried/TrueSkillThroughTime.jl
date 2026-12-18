@@ -1,5 +1,7 @@
 #using Pkg
 #Pkg.add("TrueSkillThroughTime")
+#include("../src/TrueSkillThroughTime.jl")
+#const ttt = TrueSkillThroughTime
 using TrueSkillThroughTime
 global const ttt = TrueSkillThroughTime
 using CSV
@@ -48,8 +50,12 @@ c2 = [["b"],["c"]]
 c3 = [["c"],["a"]]
 composition = [c1, c2, c3]
 h = ttt.History(composition, gamma = 0.0)
+ttt.forward_propagation!(h)
+@time begin
+    ttt.History(composition, gamma = 0.0)
+end
 
-@time ttt.History(composition)
+
 
 println("Code 8")
 lc = ttt.learning_curves(h)

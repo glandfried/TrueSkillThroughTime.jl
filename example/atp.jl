@@ -1,11 +1,12 @@
 #using Pkg
 #Pkg.add("TrueSkillThroughTime")
+include("../src/TrueSkillThroughTime.jl")
+using .TrueSkillThroughTime
 using CSV
 using Dates
 using DataFrames
-using TrueSkillThroughTime
+#using TrueSkillThroughTime
 global const ttt = TrueSkillThroughTime
-using DataFrames
 
 base = Dates.value(Date("1970-01-01") - Date("1900-01-01"))
 
